@@ -1,3 +1,4 @@
+
 profile:
   name: Anthony Cortinovis
   title: Senior Software Engineer
@@ -7,9 +8,12 @@ profile:
   linkedin: linkedin.com/in/acortino
   github: github.com/acortino
   summary: >
-    Senior Software Engineer with 10+ years of experience building and operating production
-    backend, distributed, and real-time systems.
-    Experienced in Java, Python, Kafka, and gRPC, with a focus on performance and reliability.
+    Senior Software Engineer with 10+ years of experience designing, building,
+    and operating production backend and distributed systems. Specialized in
+    real-time processing, event-driven architectures, and performance optimization,
+    with a proven track record of reducing system latency and resource consumption.
+    Experienced in end-to-end technical ownership, from system design to production
+    operations.
 
 languages:
   - language: French
@@ -20,7 +24,7 @@ languages:
     level: B2
 
 skills:
-  - category: Backend
+  - category: Backend Engineering
     items:
       - Java
       - Spring Boot
@@ -35,8 +39,17 @@ skills:
       - Kafka
       - gRPC
       - WebSocket
-      - Streaming Pipelines
+      - Microservices
       - Event-Driven Architecture
+      - Streaming Pipelines
+
+  - category: System Design and Reliability
+    items:
+      - System Design
+      - Performance Optimization
+      - Production Troubleshooting
+      - Fault Handling
+      - Observability
 
   - category: Cloud and Infrastructure
     items:
@@ -44,51 +57,94 @@ skills:
       - Kubernetes
       - OpenShift
       - Docker
+      - Helm
       - OpenTofu/Terraform
       - CI/CD
 
-  - category: Frontend and Testing
+  - category: Testing and Quality
+    items:
+      - Test-Driven Development
+      - Unit Testing
+      - JUnit
+      - Mockito
+
+  - category: Frontend Engineering
     items:
       - Angular
       - TypeScript
-      - JUnit
-      - Mockito
-      - Unit Testing
 
 experiences:
   - company: Freelance
     role: Senior Software Engineer
     location: Belfort, France
     dates: Feb. 2026 -- Present
-    summary: Building a patient management and surgical decision-support platform spanning longitudinal follow-up, imaging, AI-assisted reporting, and clinical analytics.
+    summary: >
+      End-to-end technical ownership of a patient management and
+      surgical decision-support platform integrating clinical workflows,
+      medical imaging, real-time AI services, and clinical analytics.
     bullets:
-      - Designed Spring Boot services and REST APIs for patient onboarding, longitudinal follow-up, scheduled assessments, and postoperative outcomes tracking.
-      - Developed clinical workflows for DICOM imaging, surgical eligibility decision trees, and comparative analytics across patients, procedures, and clinical outcomes.
-      - Built a real-time transcription and clinical information extraction pipeline using WebSocket audio streaming, Java, gRPC, and Python/Whisper workers.
-      - Integrated AI-assisted pathology analysis and eligibility assessment into preoperative decision-support workflows.
-      - Automated containerized deployments using Docker, AWS, Kubernetes, Helm, OpenTofu/Terraform, and CI/CD.
+      - >
+        Independently designed and implemented the platform architecture,
+        covering backend services, frontend applications, cloud infrastructure,
+        and automated deployment.
+      - >
+        Designed the core domain model and Spring Boot services for
+        longitudinal patient follow-up, scheduled assessments,
+        clinical alerting, and postoperative outcomes tracking.
+      - >
+        Designed and built a real-time transcription and clinical data
+        extraction pipeline using WebSocket audio streaming, Java,
+        gRPC, and Python/Whisper workers.
+      - >
+        Integrated DICOM imaging, AI-assisted pathology analysis,
+        surgical eligibility assessment, and comparative clinical
+        analytics into clinical decision-support workflows.
+      - >
+        Automated cloud infrastructure provisioning and application
+        deployment using AWS, Kubernetes, Docker, Helm,
+        OpenTofu/Terraform, and CI/CD.
     technologies:
       - Java
       - Spring Boot
-      - Angular
       - Python
+      - Angular
       - WebSocket
       - gRPC
-      - Docker
-      - Kubernetes
+      - DICOM
       - AWS
+      - Kubernetes
+      - Docker
+      - Helm
       - OpenTofu/Terraform
       - CI/CD
+
   - company: Uniphore
     role: Senior Software Engineer
     location: Palo Alto, CA, USA
     dates: Feb. 2023 -- Jan. 2026
-    summary: Built and optimized production real-time AI services for sales intelligence.
+    summary: >
+      Designed, optimized, and maintained distributed real-time AI
+      services for sales intelligence products.
     bullets:
-      - Redesigned an AI processing pipeline from file-based exchange to chunked streaming, reducing end-to-end latency by 84%.
-      - Optimized streaming buffers in a production Java service, reducing memory usage by 70%.
-      - Owned a Python real-time sentiment analysis service integrated with Kafka and gRPC microservices.
-      - Built a SCIM synchronization service integrating Okta, Active Directory, Auth0, and internal identity systems.
+      - >
+        Led the architectural redesign of a real-time AI processing
+        pipeline, replacing file-based exchange with chunked streaming
+        and reducing end-to-end latency by 84%.
+      - >
+        Optimized memory management in a production Java service using
+        streaming buffers, reducing memory consumption by 70%.
+      - >
+        Owned the development and operation of a real-time Python
+        sentiment analysis service integrated into a distributed
+        Kafka and gRPC architecture.
+      - >
+        Designed and implemented a SCIM synchronization service for
+        enterprise identity lifecycle automation across Okta,
+        Active Directory, Auth0, and internal identity systems.
+      - >
+        Applied test-driven development and collaborated with product,
+        machine learning, QA, and platform teams to deliver and
+        maintain production AI services.
     technologies:
       - Java
       - Spring Boot
@@ -96,60 +152,105 @@ experiences:
       - Kafka
       - gRPC
       - Microservices
+      - JUnit
+      - Mockito
       - SCIM
       - Active Directory
+
   - company: Hexagone Behavioral Technology (acquired by Uniphore)
     role: Software Engineer / Sole Technical Owner
     location: Strasbourg, France
     dates: Aug. 2020 -- Feb. 2023
-    summary: Sole technical owner of a real-time multimodal emotion analysis platform, from development through production operations.
+    summary: >
+      Sole technical employee responsible for the architecture,
+      development, deployment, and production operation of a
+      real-time multimodal emotion analysis platform.
     bullets:
-      - Owned backend, frontend, infrastructure, deployment, production troubleshooting, and GDPR-related technical requirements as the sole technical employee.
-      - Built Kafka and WebSocket pipelines for real-time audio/video processing and ML inference, achieving under 200 ms latency for live emotion display.
-      - Integrated voice, facial, text, and video ML models with data scientists, turning research outputs into production features.
-      - Integrated a deepfake detection model for a France TV project and maintained production OpenShift deployments.
+      - >
+        Took end-to-end technical ownership of backend services,
+        frontend applications, infrastructure, production troubleshooting,
+        and GDPR-related technical requirements.
+      - >
+        Designed Kafka-based event-driven orchestration for distributed
+        audio/video processing and ML inference, including task routing,
+        retry mechanisms, and failure handling.
+      - >
+        Built real-time processing and WebSocket delivery pipelines,
+        achieving sub-200 ms latency for live emotion display.
+      - >
+        Collaborated with data scientists to integrate voice, facial,
+        text, and video ML models into production workflows, including
+        a deepfake detection feature for a France TV project.
+      - >
+        Maintained production OpenShift deployments and improved
+        monitoring, reliability, and operational maintainability.
     technologies:
-        - Python
-        - Django
-        - Kafka
-        - WebSocket
-        - Angular
-        - TypeScript
-        - OpenShift
-        - Machine Learning Integration
-        - Real-Time Audio/Video Processing
+      - Python
+      - Django
+      - Kafka
+      - WebSocket
+      - Angular
+      - TypeScript
+      - OpenShift
+      - Event-Driven Architecture
+      - Machine Learning Integration
+      - Real-Time Audio/Video Processing
+
   - company: Oxycar
     role: Software Engineer
     location: Mutzig, France
     dates: Mar. 2018 -- Jul. 2020
-    summary: Developed and maintained cross-platform carpooling applications for iOS and Android.
+    summary: >
+      Developed and maintained cross-platform mobile applications
+      for carpooling services.
     bullets:
-      - Maintained Angular, TypeScript, and NativeScript mobile applications, integrating messaging, geolocation, payments, and REST APIs.
-      - Built CI/CD pipelines for App Store and Google Play releases, reducing manual release steps.
+      - >
+        Developed and maintained iOS and Android applications using
+        Angular, TypeScript, and NativeScript, integrating messaging,
+        geolocation, payment workflows, and REST APIs.
+      - >
+        Automated App Store and Google Play releases through CI/CD
+        pipelines, improving release repeatability and reducing
+        manual deployment work.
     technologies:
       - Angular
       - TypeScript
       - NativeScript
-      - Mobile
+      - REST APIs
       - CI/CD
+
   - company: Blueanthill
     role: Software Engineer / Co-founder
     location: Belfort, France
-    dates: Sep. 2016 -- Mar 2018
-    summary: Co-founded a social media analytics product used to explore election-related datasets.
+    dates: Sep. 2016 -- Mar. 2018
+    summary: >
+      Co-founded a data analytics product for the exploration
+      and visualization of large-scale social media datasets.
     bullets:
-      - Led development of a platform for ingesting, indexing, searching, and visualizing 20M+ tweets during the 2017 French presidential campaign using Node.js, Elasticsearch, and AngularJS.
-      - Managed engineering priorities, product decisions, and stakeholder demonstrations as co-founder.
+      - >
+        Led the design and development of a data ingestion,
+        indexing, search, and visualization platform processing
+        over 20 million tweets during the 2017 French presidential
+        campaign.
+      - >
+        Built data processing and search services using Node.js
+        and Elasticsearch, enabling interactive exploration
+        of large social media datasets.
+      - >
+        Managed engineering priorities, product decisions,
+        and stakeholder demonstrations as co-founder.
     technologies:
       - Node.js
       - AngularJS
       - Elasticsearch
-      - Real-time Analytics
+      - Data Processing
+      - Real-Time Analytics
 
 education:
   - diploma: Engineering Degree, Computer Science - Information Systems
     location: Université de Belfort Montbéliard, Montbéliard, France
     dates: 2013 - 2016
+
   - diploma: Bachelor’s Degree / Licence, Web and Mobile Development - System Administration
     location: IUT Belfort Montbéliard, Belfort, France
     dates: 2012 - 2013
@@ -157,8 +258,14 @@ education:
 projects:
   - name: ARSO — Autonomous Remote Space & Weather Observatory
     bullets:
-      - Building an open-source platform for satellite tracking, sky imaging, weather sensing, and remote observatory nodes.
-      - Implemented a Go CLI integrating CelesTrak satellite data, pass predictions, and machine-readable output for automation.
+      - >
+        Designing and developing an open-source platform for
+        autonomous satellite tracking, sky imaging, weather sensing,
+        and remote observatory nodes.
+      - >
+        Implemented a Go CLI integrating CelesTrak orbital data,
+        satellite pass predictions, node configuration, and
+        machine-readable outputs for automation.
     link: https://github.com/open-arso
     technologies:
       - Go
