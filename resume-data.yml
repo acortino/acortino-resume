@@ -1,57 +1,79 @@
-
 profile:
   name: Anthony Cortinovis
-  title: Senior Software Engineer
+  title:
+    en: Senior Software Engineer
+    fr: Ingénieur logiciel senior
   location: Strasbourg, France
   email: hello@acortino.me
   website: acortino.me
   linkedin: linkedin.com/in/acortino
   github: github.com/acortino
-  summary: >
-    Senior Software Engineer with 10+ years of experience designing, building,
-    and operating production backend and distributed systems. Specialized in
-    real-time processing, event-driven architectures, and performance optimization,
-    with a proven track record of reducing system latency and resource consumption.
-    Experienced in end-to-end technical ownership, from system design to production
-    operations.
-
+  summary:
+    en: >
+      Senior Software Engineer with 10+ years of experience designing, building, and operating production
+      backend and distributed systems. Specialized in real-time processing, event-driven architectures,
+      and performance optimization. Experienced in end-to-end technical ownership, from system design to production operations.
+    fr: >
+      Ingénieur logiciel senior avec plus de 10 ans d'expérience dans la conception, le développement
+      et l'exploitation de systèmes backend et distribués en production. Spécialisé dans le traitement
+      temps réel, les architectures événementielles et l'optimisation des performances. Prise en charge technique
+      de bout en bout, de la conception à l'exploitation en production.
 languages:
-  - language: French
-    level: native
-  - language: English
-    level: fluent
-  - language: Italian
+  - language:
+      en: French
+      fr: Français
+    level:
+      en: native
+      fr: Langue maternelle
+  - language:
+      en: English
+      fr: Anglais
+    level:
+      en: fluent
+      fr: Courant
+  - language:
+      en: Italian
+      fr: Italien
     level: B2
-
 skills:
-  - category: Backend Engineering
+  - category:
+      en: Backend Engineering
+      fr: Développement backend
     items:
-      - Java
-      - Spring Boot
+      - Java (Spring Boot)
       - Python
-      - Go
-      - Django
       - SQL
-      - REST APIs
-
-  - category: Distributed and Real-Time Systems
+      - en: REST APIs
+        fr: API REST
+  - category:
+      en: Distributed and Real-Time Systems
+      fr: Systèmes distribués et temps réel
     items:
       - Kafka
       - gRPC
       - WebSocket
       - Microservices
-      - Event-Driven Architecture
-      - Streaming Pipelines
-
-  - category: System Design and Reliability
+      - en: Event-Driven Architecture
+        fr: Architecture événementielle
+      - en: Streaming Pipelines
+        fr: Pipelines de streaming
+  - category:
+      en: System Design and Reliability
+      fr: Architecture et fiabilité des systèmes
     items:
-      - System Design
-      - Performance Optimization
-      - Production Troubleshooting
-      - Fault Handling
-      - Observability
-
-  - category: Cloud and Infrastructure
+      - en: System Design
+        fr: Conception de systèmes
+      - en: Performance Optimization
+        fr: Optimisation des performances
+      - en: Production Troubleshooting
+        fr: Diagnostic en production
+      - en: Fault Handling
+        fr: Gestion des défaillances
+      - en: Observability
+        fr: Observabilité
+  - category:
+      en: Cloud and Infrastructure
+      fr: Cloud et infrastructure
     items:
       - AWS
       - Kubernetes
@@ -60,49 +82,87 @@ skills:
       - Helm
       - OpenTofu/Terraform
       - CI/CD
-
-  - category: Testing and Quality
-    items:
-      - Test-Driven Development
-      - Unit Testing
-      - JUnit
-      - Mockito
-
-  - category: Frontend Engineering
+  - category:
+      en: Frontend Engineering
+      fr: Développement frontend
     items:
       - Angular
       - TypeScript
-
+  - category:
+      en: Soft Skills
+      fr: Compétences comportementales
+    items:
+      - en: Technical ownership and autonomy
+        fr: Autonomie et sens des responsabilités
+      - en: Critical thinking and problem-solving
+        fr: Esprit critique et résolution de problèmes
+      - en: Decision-making under pressure
+        fr: Prise de décision sous pression
+      - en: Adaptability and resourcefulness
+        fr: Adaptabilité et ingéniosité
+      - en: Mentoring and technical communication
+        fr: Mentorat et pédagogie technique
+      - en: Cross-functional collaboration
+        fr: Collaboration pluridisciplinaire
+      - en: Intellectual curiosity
+        fr: Curiosité intellectuelle
+      - en: Systems thinking
+        fr: Pensée systémique
+      - en: Ability to simplify complexity
+        fr: Capacité à simplifier la complexité
+      - en: Continuous improvement mindset
+        fr: Démarche d'amélioration continue
+      - en: Comfort with ambiguity
+        fr: Capacité à évoluer dans l'incertitude
 experiences:
   - company: Freelance
-    role: Senior Software Engineer
+    role:
+      en: Senior Software Engineer
+      fr: Ingénieur logiciel senior
     location: Belfort, France
-    dates: Feb. 2026 -- Present
-    summary: >
-      End-to-end technical ownership of a patient management and
-      surgical decision-support platform integrating clinical workflows,
-      medical imaging, real-time AI services, and clinical analytics.
+    dates:
+      from: "2026-02"
+      to: null
+    summary:
+      en: >
+        End-to-end technical ownership of a patient management and surgical decision-support platform
+        integrating clinical workflows, medical imaging, real-time AI services, and clinical analytics.
+      fr: >
+        Responsabilité technique de bout en bout d'une plateforme de gestion des patients et d'aide à
+        la décision chirurgicale, intégrant parcours cliniques, imagerie médicale, services d'IA temps
+        réel et analyse clinique.
     bullets:
-      - >
-        Independently designed and implemented the platform architecture,
-        covering backend services, frontend applications, cloud infrastructure,
-        and automated deployment.
-      - >
-        Designed the core domain model and Spring Boot services for
-        longitudinal patient follow-up, scheduled assessments,
-        clinical alerting, and postoperative outcomes tracking.
-      - >
-        Designed and built a real-time transcription and clinical data
-        extraction pipeline using WebSocket audio streaming, Java,
-        gRPC, and Python/Whisper workers.
-      - >
-        Integrated DICOM imaging, AI-assisted pathology analysis,
-        surgical eligibility assessment, and comparative clinical
-        analytics into clinical decision-support workflows.
-      - >
-        Automated cloud infrastructure provisioning and application
-        deployment using AWS, Kubernetes, Docker, Helm,
-        OpenTofu/Terraform, and CI/CD.
+      - en: >
+          Independently designed and implemented the platform architecture, covering backend services,
+          frontend applications, cloud infrastructure, and automated deployment.
+        fr: >
+          Conception et réalisation en autonomie de l'architecture de la plateforme : services backend,
+          applications frontend, infrastructure cloud et déploiement automatisé.
+      - en: >
+          Designed the core domain model and Spring Boot services for longitudinal patient follow-up,
+          scheduled assessments, clinical alerting, and postoperative outcomes tracking.
+        fr: >
+          Conception du modèle métier et des services Spring Boot pour le suivi longitudinal des patients,
+          les évaluations programmées, les alertes cliniques et le suivi des résultats postopératoires.
+      - en: >
+          Designed and built a real-time transcription and clinical data extraction pipeline using WebSocket
+          audio streaming, Java, gRPC, and Python/Whisper workers.
+        fr: >
+          Conception et développement d'un pipeline temps réel de transcription et d'extraction de données
+          cliniques via WebSocket, Java, gRPC et des workers Python/Whisper.
+      - en: >
+          Integrated DICOM imaging, AI-assisted pathology analysis, surgical eligibility assessment, and
+          comparative clinical analytics into clinical decision-support workflows.
+        fr: >
+          Intégration de l'imagerie DICOM, de l'analyse des pathologies assistée par IA, de l'évaluation
+          de l'éligibilité chirurgicale et d'analyses cliniques comparatives dans les parcours d'aide
+          à la décision.
+      - en: >
+          Automated cloud infrastructure provisioning and application deployment using AWS, Kubernetes,
+          Docker, OpenTofu/Terraform, and CI/CD.
+        fr: >
+          Automatisation du provisionnement de l'infrastructure cloud et des déploiements avec AWS, Kubernetes,
+          Docker, OpenTofu/Terraform et CI/CD.
     technologies:
       - Java
       - Spring Boot
@@ -114,37 +174,64 @@ experiences:
       - AWS
       - Kubernetes
       - Docker
-      - Helm
       - OpenTofu/Terraform
       - CI/CD
-
+      - Data Design
+      - Architecture Design
   - company: Uniphore
-    role: Senior Software Engineer
-    location: Palo Alto, CA, USA
-    dates: Feb. 2023 -- Jan. 2026
-    summary: >
-      Designed, optimized, and maintained distributed real-time AI
-      services for sales intelligence products.
+    role:
+      en: Senior Software Engineer
+      fr: Ingénieur logiciel senior
+    location:
+      en: Palo Alto, CA, USA
+      fr: Palo Alto, CA, États-Unis
+    dates:
+      from: "2023-02"
+      to: "2026-01"
+    summary:
+      en: >
+        Designed, optimized, and maintained distributed real-time AI services for sales intelligence products.
+      fr: >
+        Conception, optimisation et maintenance de services d'IA distribués en temps réel pour des produits
+        d'analyse des ventes.
     bullets:
-      - >
-        Led the architectural redesign of a real-time AI processing
-        pipeline, replacing file-based exchange with chunked streaming
-        and reducing end-to-end latency by 84%.
-      - >
-        Optimized memory management in a production Java service using
-        streaming buffers, reducing memory consumption by 70%.
-      - >
-        Owned the development and operation of a real-time Python
-        sentiment analysis service integrated into a distributed
-        Kafka and gRPC architecture.
-      - >
-        Designed and implemented a SCIM synchronization service for
-        enterprise identity lifecycle automation across Okta,
-        Active Directory, Auth0, and internal identity systems.
-      - >
-        Applied test-driven development and collaborated with product,
-        machine learning, QA, and platform teams to deliver and
-        maintain production AI services.
+      - en: >
+          Led the architectural redesign of a real-time AI processing pipeline, replacing file-based exchange
+          with chunked streaming and reducing end-to-end latency by 84%.
+        fr: >
+          Pilotage de la refonte architecturale d'un pipeline d'IA temps réel, remplaçant les échanges
+          de fichiers par un traitement en flux par blocs et réduisant la latence de bout en bout de 84
+          %.
+      - en: >
+          Optimized memory management in a production Java service using streaming buffers, reducing memory
+          consumption by 70%.
+        fr: >
+          Optimisation de la gestion mémoire d'un service Java en production à l'aide de buffers de streaming,
+          réduisant la consommation mémoire de 70 %.
+      - en: >
+          Owned the development and operation of a real-time audio stream Python sentiment analysis service integrated
+          into a distributed Kafka and gRPC architecture.
+        fr: >
+          Responsabilité du développement et de l'exploitation d'un service Python d'analyse des sentiments
+          en temps réel à travers des streams audio, intégré à une architecture distribuée Kafka et gRPC.
+      - en: >
+          Designed and implemented a SCIM synchronization service for enterprise identity lifecycle automation
+          across Okta, Active Directory, Auth0, and internal identity systems.
+        fr: >
+          Conception et développement d'un service de synchronisation SCIM automatisant le cycle de vie
+          des identités d'entreprise entre Okta, Active Directory, Auth0 et les systèmes d'identité internes.
+      - en: >
+          Applied test-driven development and collaborated with product, machine learning, QA, and platform
+          teams to deliver and maintain production AI services.
+        fr: >
+          Pratique du développement piloté par les tests (TDD) et collaboration avec les équipes produit,
+          machine learning, QA et plateforme pour livrer et maintenir des services d'IA en production.
+      - en: >
+          Served as a point of contact for new team members, supporting their technical onboarding
+          and integration into the team.
+        fr: >
+          Référent pour les nouveaux collaborateurs, avec accompagnement lors de leur intégration
+          technique au sein de l'équipe.
     technologies:
       - Java
       - Spring Boot
@@ -152,38 +239,70 @@ experiences:
       - Kafka
       - gRPC
       - Microservices
-      - JUnit
-      - Mockito
+      - Kubernetes
+      - AWS
       - SCIM
       - Active Directory
-
-  - company: Hexagone Behavioral Technology (acquired by Uniphore)
-    role: Software Engineer / Sole Technical Owner
+      - Jira
+      - Go
+      - Snyk
+      - SonarQube
+  - company:
+      en: Hexagone Behavioral Technology (acquired by Uniphore)
+      fr: Hexagone Behavioral Technology (rachetée par Uniphore)
+    role:
+      en: Software Engineer / Sole Technical Owner
+      fr: Ingénieur logiciel / Responsable technique unique
     location: Strasbourg, France
-    dates: Aug. 2020 -- Feb. 2023
-    summary: >
-      Sole technical employee responsible for the architecture,
-      development, deployment, and production operation of a
-      real-time multimodal emotion analysis platform.
+    dates:
+      from: "2020-08"
+      to: "2023-02"
+    summary:
+      en: >
+        Sole technical employee responsible for the architecture, development, deployment, and production
+        operation of a real-time multimodal emotion analysis platform through audio, video and text streams.
+      fr: >
+        Seul collaborateur technique, responsable de l'architecture, du développement, du déploiement
+        et de l'exploitation en production d'une plateforme d'analyse multimodale des émotions en temps
+        réel via des flux audio, vidéo et textuels.
     bullets:
-      - >
-        Took end-to-end technical ownership of backend services,
-        frontend applications, infrastructure, production troubleshooting,
-        and GDPR-related technical requirements.
-      - >
-        Designed Kafka-based event-driven orchestration for distributed
-        audio/video processing and ML inference, including task routing,
-        retry mechanisms, and failure handling.
-      - >
-        Built real-time processing and WebSocket delivery pipelines,
-        achieving sub-200 ms latency for live emotion display.
-      - >
-        Collaborated with data scientists to integrate voice, facial,
-        text, and video ML models into production workflows, including
-        a deepfake detection feature for a France TV project.
-      - >
-        Maintained production OpenShift deployments and improved
-        monitoring, reliability, and operational maintainability.
+      - en: >
+          Took end-to-end technical ownership of backend services, frontend applications, infrastructure,
+          production troubleshooting, and GDPR-related technical requirements.
+        fr: >
+          Responsabilité technique des services backend, des applications frontend, de l'infrastructure,
+          du diagnostic en production et des exigences techniques liées au RGPD.
+      - en: >
+          Designed Kafka-based event-driven orchestration for distributed audio/video processing and ML
+          inference, including task routing, retry mechanisms, and failure handling.
+        fr: >
+          Conception d'une orchestration événementielle avec Kafka pour le traitement audio/vidéo distribué
+          et l'inférence ML, incluant le routage des tâches, les mécanismes de reprise et la gestion des
+          erreurs.
+      - en: >
+          Built real-time processing and WebSocket delivery pipelines, achieving sub-200 ms latency for
+          live emotion display.
+        fr: >
+          Développement de pipelines de traitement temps réel et de diffusion via WebSocket, avec une
+          latence inférieure à 200 ms pour l'affichage des émotions en direct.
+      - en: >
+          Collaborated with data scientists to integrate voice, facial, text, and video ML models into
+          production workflows, including a deepfake detection feature for a France TV project.
+        fr: >
+          Collaboration avec les data scientists pour intégrer en production des modèles ML vocaux, faciaux,
+          textuels et vidéo, dont une fonctionnalité de détection de deepfakes pour un projet France TV.
+      - en: >
+          Maintained production OpenShift deployments and improved monitoring, reliability, and operational
+          maintainability.
+        fr: >
+          Maintenance des déploiements OpenShift en production et amélioration de la supervision, de la
+          fiabilité et de la maintenabilité opérationnelle.
+      - en: >
+          Led the emergency recovery of the platform following the fire at OVH's Strasbourg data center,
+          then implemented backup and disaster recovery solutions.
+        fr: >
+          Pilotage de la reprise d'urgence de la plateforme à la suite de l'incendie du centre de données
+          OVH de Strasbourg, puis mise en place de solutions de sauvegarde et de reprise après sinistre.
     technologies:
       - Python
       - Django
@@ -192,85 +311,140 @@ experiences:
       - Angular
       - TypeScript
       - OpenShift
-      - Event-Driven Architecture
-      - Machine Learning Integration
-      - Real-Time Audio/Video Processing
-
+      - en: Event-Driven Architecture
+        fr: Architecture événementielle
+      - en: Machine Learning Integration
+        fr: Intégration de modèles ML
+      - en: Real-Time Audio/Video Processing
+        fr: Traitement audio/vidéo temps réel
+      - en: GDPR
+        fr: RGPD
   - company: Oxycar
-    role: Software Engineer
+    role:
+      en: Software Engineer
+      fr: Ingénieur logiciel
     location: Mutzig, France
-    dates: Mar. 2018 -- Jul. 2020
-    summary: >
-      Developed and maintained cross-platform mobile applications
-      for carpooling services.
+    dates:
+      from: "2018-03"
+      to: "2020-07"
+    summary:
+      en: >
+        Developed and maintained cross-platform mobile applications for carpooling services.
+      fr: >
+        Développement et maintenance d'applications mobiles multiplateformes pour des services de covoiturage.
     bullets:
-      - >
-        Developed and maintained iOS and Android applications using
-        Angular, TypeScript, and NativeScript, integrating messaging,
-        geolocation, payment workflows, and REST APIs.
-      - >
-        Automated App Store and Google Play releases through CI/CD
-        pipelines, improving release repeatability and reducing
-        manual deployment work.
+      - en: >
+          Developed and maintained iOS and Android applications using Angular, TypeScript, and NativeScript,
+          integrating messaging, geolocation, payment workflows, and REST APIs.
+        fr: >
+          Développement et maintenance d'applications iOS et Android avec Angular, TypeScript et NativeScript,
+          intégrant messagerie, géolocalisation, parcours de paiement et API REST.
+      - en: >
+          Automated App Store and Google Play releases through CI/CD pipelines, improving release repeatability
+          and reducing manual deployment work.
+        fr: >
+          Automatisation des mises en ligne sur l'App Store et Google Play via des pipelines CI/CD, améliorant
+          la reproductibilité des livraisons et réduisant les interventions manuelles.
+      - en: >
+          Mentored engineering interns, providing technical guidance throughout their internships.
+        fr: >
+          Encadrement et accompagnement technique de stagiaires en développement logiciel tout au long
+          de leur stage.
+      - en: >
+          Taught computer science fundamentals at MediaSchool to BTS students for one academic year
+          (8 hours per week), covering programming, object-oriented programming, databases and data modeling.
+          Designed and graded exams and supervised one student's internship.
+        fr: >
+          Intervenant à MediaSchool auprès d'étudiants en BTS pendant une année scolaire (8 h par semaine) :
+          enseignement des fondamentaux de l'informatique, notamment la programmation, la programmation
+          orientée objet, les bases de données et la modélisation des données. Conception et correction
+          des examens, et suivi d'un étudiant en stage.
     technologies:
       - Angular
       - TypeScript
       - NativeScript
-      - REST APIs
+      - en: REST APIs
+        fr: API REST
       - CI/CD
-
   - company: Blueanthill
-    role: Software Engineer / Co-founder
+    role:
+      en: Software Engineer / Co-founder
+      fr: Ingénieur logiciel / Cofondateur
     location: Belfort, France
-    dates: Sep. 2016 -- Mar. 2018
-    summary: >
-      Co-founded a data analytics product for the exploration
-      and visualization of large-scale social media datasets.
+    dates:
+      from: "2016-09"
+      to: "2018-03"
+    summary:
+      en: >
+        Co-founded a data analytics product for the exploration and visualization of large-scale social
+        media datasets.
+      fr: >
+        Cofondation d'un produit d'analyse de données pour l'exploration et la visualisation de grands
+        ensembles de données issus des réseaux sociaux.
     bullets:
-      - >
-        Led the design and development of a data ingestion,
-        indexing, search, and visualization platform processing
-        over 20 million tweets during the 2017 French presidential
-        campaign.
-      - >
-        Built data processing and search services using Node.js
-        and Elasticsearch, enabling interactive exploration
-        of large social media datasets.
-      - >
-        Managed engineering priorities, product decisions,
-        and stakeholder demonstrations as co-founder.
+      - en: >
+          Led the design and development of a data ingestion, indexing, search, and visualization platform
+          processing over 20 million tweets during the 2017 French presidential campaign.
+        fr: >
+          Pilotage de la conception et du développement d'une plateforme d'ingestion, d'indexation, de
+          recherche et de visualisation ayant traité plus de 20 millions de tweets durant la campagne
+          présidentielle française de 2017.
+      - en: >
+          Built data processing and search services using Node.js and Elasticsearch, enabling interactive
+          exploration of large social media datasets.
+        fr: >
+          Développement de services de traitement et de recherche de données avec Node.js et Elasticsearch,
+          permettant l'exploration interactive de grands volumes de données issues des réseaux sociaux.
+      - en: >
+          Managed engineering priorities, product decisions, and stakeholder demonstrations as co-founder.
+        fr: >
+          Gestion des priorités techniques, des décisions produit et des démonstrations auprès des parties
+          prenantes en tant que cofondateur.
     technologies:
       - Node.js
       - AngularJS
       - Elasticsearch
-      - Data Processing
-      - Real-Time Analytics
-
+      - en: Data Processing
+        fr: Traitement des données
+      - en: Real-Time Analytics
+        fr: Analyse temps réel
 education:
-  - diploma: Engineering Degree, Computer Science - Information Systems
+  - diploma:
+      en: Engineering Degree, Computer Science - Information Systems
+      fr: Diplôme d'ingénieur en informatique - Systèmes d'information
     location: Université de Belfort Montbéliard, Montbéliard, France
-    dates: 2013 - 2016
-
-  - diploma: Bachelor’s Degree / Licence, Web and Mobile Development - System Administration
+    dates:
+      from: "2013"
+      to: "2016"
+  - diploma:
+      en: Bachelor’s Degree / Licence, Web and Mobile Development - System Administration
+      fr: Licence - Développement web et mobile, administration système
     location: IUT Belfort Montbéliard, Belfort, France
-    dates: 2012 - 2013
-
+    dates:
+      from: "2012"
+      to: "2013"
 projects:
   - name: ARSO — Autonomous Remote Space & Weather Observatory
     bullets:
-      - >
-        Designing and developing an open-source platform for
-        autonomous satellite tracking, sky imaging, weather sensing,
-        and remote observatory nodes.
-      - >
-        Implemented a Go CLI integrating CelesTrak orbital data,
-        satellite pass predictions, node configuration, and
-        machine-readable outputs for automation.
+      - en: >
+          Designing and developing an open-source platform for autonomous satellite tracking, sky imaging,
+          weather sensing, and remote observatory nodes.
+        fr: >
+          Conception et développement d'une plateforme open source de suivi autonome des satellites, d'imagerie
+          du ciel, de mesures météorologiques et de gestion de nœuds d'observation distants.
+      - en: >
+          Implemented a Go CLI integrating CelesTrak orbital data, satellite pass predictions, node configuration,
+          and machine-readable outputs for automation.
+        fr: >
+          Développement d'une CLI en Go intégrant les données orbitales CelesTrak, la prédiction des passages
+          de satellites, la configuration des nœuds et des sorties lisibles par machine pour l'automatisation.
     link: https://github.com/open-arso
     technologies:
       - Go
       - Python
       - Docker
       - Edge Computing
-      - Telemetry
-      - Distributed Systems
+      - en: Telemetry
+        fr: Télémétrie
+      - en: Distributed Systems
+        fr: Systèmes distribués
