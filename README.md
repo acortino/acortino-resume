@@ -1,191 +1,73 @@
 # acortino — Resume
 
-Source repository for my resume.
-
-The resume content is stored once in `resume-data.yml` and rendered into multiple LaTeX templates using Python/Jinja.
-
-This allows the same source of truth to generate both an ATS-friendly resume and a more designed human-readable resume.
+English and French resumes rendered from YAML using two shared LaTeX templates and Python/Jinja2.
 
 ## Generated resumes
 
-The build generates two PDF versions:
+| Language | ATS-friendly | Design |
+| --- | --- | --- |
+| English | [PDF](dist/anthony-cortinovis-resume-ats.pdf) | [PDF](dist/anthony-cortinovis-resume.pdf) |
+| French | [PDF](dist/anthony-cortinovis-resume-ats-fr.pdf) | [PDF](dist/anthony-cortinovis-resume-fr.pdf) |
 
-```text
-dist/anthony-cortinovis-resume-ats.pdf
-dist/anthony-cortinovis-resume.pdf
+Existing English paths are unchanged. Use ATS PDFs for job portals and design PDFs for direct applications.
+
+## Source files
+
+- `resume-data.yml`: the bilingual source of truth (shared facts and localized text).
+- `scripts/render_resume.py`: rendering and localized labels.
+- `templates/`: shared ATS and design templates.
+- `.github/workflows/build.yml`: build, validation and publication.
+- `build/`: intermediate files; `dist/`: final PDFs.
+
+Use plain strings for language-independent values such as names and technology names. Use `en`/`fr` mappings for translated fields (including each bullet). Employment and education dates are stored once as `dates: {from: "2023-02", to: "2026-01"}`; use `null` for an ongoing position and four-digit years for education. The renderer formats them for each language. All translation mappings must include both nonempty strings. Do not edit generated LaTeX by hand.
+
+Example:
+
+```yaml
+role:
+  en: Senior Software Engineer
+  fr: Ingénieur logiciel senior
+dates:
+  from: "2023-02"
+  to: "2026-01"
+technologies:
+  - Java
+  - Spring Boot
 ```
-
-### ATS-friendly version
-
-This version is for job portals, applicant tracking systems, and automated resume parsing.
-
-```text
-dist/anthony-cortinovis-resume-ats.pdf
-```
-
-### Design version
-
-This version is for direct emails, referrals, portfolio links, or human readers.
-
-```text
-dist/anthony-cortinovis-resume.pdf
-```
-
-## Repository structure
-
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── build.yml
-├── scripts/
-│   └── render_resume.py
-├── templates/
-│   ├── resume-ats.tex.j2
-│   └── resume-design.tex.j2
-├── build/
-│   ├── resume-ats.tex
-│   └── resume-design.tex
-├── dist/
-│   ├── anthony-cortinovis-resume-ats.pdf
-│   └── anthony-cortinovis-resume.pdf
-├── resume-data.yml
-└── README.md
-```
-
-`build/` contains generated intermediate files and can be ignored by Git.
-
-`dist/` contains the final generated PDFs.
-
-## Source of truth
-
-Resume content is edited in:
-
-```text
-resume-data.yml
-```
-
-This file contains:
-
-- Profile
-- Languages
-- Skills
-- Experiences
-- Education
-- Personal projects
-
-The LaTeX files are generated from this YAML file.
-
-Do not manually edit files inside `build/`.
 
 ## Local build
 
-### Requirements
-
-System dependencies:
-
-```text
-latexmk
-pdftotext
-TeX Live
-Python 3.12+
-```
-
-Python dependencies:
-
-```text
-pyyaml
-jinja2
-```
-
-### Install Python dependencies
+Install Python 3.12+, TeX Live (including French language support and Raleway), latexmk and pdftotext.
 
 ```bash
-python -m pip install --upgrade pip
-pip install pyyaml jinja2
-```
-
-### Render LaTeX files
-
-```bash
+python -m pip install pyyaml jinja2
 python scripts/render_resume.py
 ```
 
-### Compile the ATS resume
-
-```bash
-latexmk -pdf -interaction=nonstopmode -halt-on-error \
-  -output-directory=build \
-  build/resume-ats.tex
-```
-
-### Compile the design resume
-
-```bash
-latexmk -pdf -interaction=nonstopmode -halt-on-error \
-  -output-directory=build \
-  build/resume-design.tex
-```
-
-### Copy generated PDFs to `dist/`
+The default renders all four variants. Use `--language fr` or `--language en` for a single language.
 
 ```bash
 mkdir -p dist
+for name in resume-ats resume-design resume-ats-fr resume-design-fr; do
+  latexmk -pdf -interaction=nonstopmode -halt-on-error \
+    -output-directory=build "build/$name.tex" || exit 1
+done
 cp build/resume-ats.pdf dist/anthony-cortinovis-resume-ats.pdf
 cp build/resume-design.pdf dist/anthony-cortinovis-resume.pdf
+cp build/resume-ats-fr.pdf dist/anthony-cortinovis-resume-ats-fr.pdf
+cp build/resume-design-fr.pdf dist/anthony-cortinovis-resume-fr.pdf
 ```
 
-## ATS text extraction check
-
-To verify that the ATS version can be read correctly:
+## ATS text extraction
 
 ```bash
 pdftotext dist/anthony-cortinovis-resume-ats.pdf build/ats.txt
-cat build/ats.txt
-```
-
-Important information such as name, title, skills, experience, technologies, and dates should appear in a logical reading order.
-
-Example checks:
-
-```bash
-grep -Fq "Anthony Cortinovis" build/ats.txt
-grep -Fq "Senior Software Engineer" build/ats.txt
-grep -Fq "Java" build/ats.txt
-grep -Fq "Spring Boot" build/ats.txt
-grep -Fq "Kafka" build/ats.txt
-grep -Fq "gRPC" build/ats.txt
+pdftotext dist/anthony-cortinovis-resume-ats-fr.pdf build/ats-fr.txt
+cat build/ats.txt build/ats-fr.txt
 ```
 
 ## GitHub Actions
 
-The GitHub Actions workflow:
+Pull requests and pushes to main validate bilingual data, build all four PDFs and check English and French ATS text extraction. All PDFs are uploaded as a workflow artifact; generated files are committed only on main.
 
-1. Checks out the repository
-2. Installs LaTeX and Python dependencies
-3. Renders LaTeX files from `resume-data.yml`
-4. Compiles both resume templates
-5. Copies the generated PDFs to `dist/`
-6. Runs a basic ATS text extraction check
-7. Commits updated PDFs back to the repository
-
-Workflow file:
-
-```text
-.github/workflows/build-resume.yml
-```
-
-## Editing workflow
-
-To update the resume:
-
-1. Edit `resume-data.yml`
-2. Push to `main`
-3. Review both generated PDFs
-4. Check the ATS text extraction output
-
-## Notes
-
-The ATS template should stay conservative. Avoid adding icons, columns, sidebars, tables, or visual-only elements to it.
-
-The design template can be more visual, but it should still be generated from the same YAML content to avoid drift between versions.
+Keep the ATS template conservative (no columns, icons or visual-only elements). Review both languages and both layouts after changing content.

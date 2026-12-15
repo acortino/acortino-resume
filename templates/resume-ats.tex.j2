@@ -15,6 +15,9 @@
 %----------------------------------------------------------------------------------------
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+{% if locale == 'fr' %}
+\usepackage[french]{babel}
+{% endif %}
 \usepackage{lmodern}
 \renewcommand*\familydefault{\sfdefault}
 \usepackage[a4paper,top=1.4cm,bottom=1.35cm,left=1.55cm,right=1.55cm]{geometry}
@@ -46,10 +49,10 @@
 \setlength{\emergencystretch}{1.5em}
 
 \hypersetup{
-  pdftitle={{ "{" }}{{ profile.name | latex }} - Resume{{ "}" }},
+  pdftitle={{ "{" }}{{ profile.name | latex }} - {{ labels.document | latex }}{{ "}" }},
   pdfauthor={{ "{" }}{{ profile.name | latex }}{{ "}" }},
   pdfsubject={{ "{" }}{{ profile.title | latex }}{{ "}" }},
-  pdfkeywords={resume, software engineer, backend, distributed systems, real-time systems}
+  pdfkeywords={ {{ labels.keywords | latex }} }
 }
 
 %----------------------------------------------------------------------------------------
@@ -95,7 +98,7 @@
 
 \newcommand{\techline}[1]{ %
   \Needspace{2\baselineskip}%
-  \vspace{1pt}{\small\textbf{Technologies:} #1}\par\vspace{4pt}%
+  \vspace{1pt}{\small\textbf{ {{ labels.technologies | latex }}:} #1}\par\vspace{4pt}%
 }
 
 %----------------------------------------------------------------------------------------
@@ -119,13 +122,13 @@
 %----------------------------------------------------------------------------------------
 %   SUMMARY
 %----------------------------------------------------------------------------------------
-\sectiontitle{Summary}
+\sectiontitle{ {{ labels.summary | latex }} }
 {{ profile.summary | latex }}
 
 %----------------------------------------------------------------------------------------
 %   SKILLS
 %----------------------------------------------------------------------------------------
-\sectiontitle{Technical Skills}
+\sectiontitle{ {{ labels.skills | latex }} }
 {% for skill in skills %}
 \skillline{ {{- skill.category | latex -}} }{ {% for item in skill["items"] %}{{ item | latex }}{% if not loop.last %}, {% endif %}{% endfor %} }
 {% endfor %}
@@ -133,7 +136,7 @@
 %----------------------------------------------------------------------------------------
 %   EXPERIENCE
 %----------------------------------------------------------------------------------------
-\sectiontitle{Professional Experience}
+\sectiontitle{ {{ labels.experience | latex }} }
 {% for exp in experiences %}
 \entryheading{ {{- exp.role | latex -}} }{ {{- exp.company | latex -}} }{ {{- exp.location | latex -}} }{ {{- exp.dates | latex -}} }
 {% if exp.summary %}{\small\textcolor{cvmute}{ {{ exp.summary | latex }} }}\par{% endif %}
@@ -149,7 +152,7 @@
 %   PROJECTS
 %----------------------------------------------------------------------------------------
 {% if projects %}
-\sectiontitle{Selected Projects}
+\sectiontitle{ {{ labels.projects | latex }} }
 {% for project in projects %}
 \projectheading{ {{- project.name | latex -}} }{ {% if project.link %}\href{ {{- project.link | url -}} }{ {{- project.link | display_url | latex -}} }{% endif %} }
 \begin{cvitems}
@@ -165,7 +168,7 @@
 %   EDUCATION
 %----------------------------------------------------------------------------------------
 {% if education %}
-\sectiontitle{Education}
+\sectiontitle{ {{ labels.education | latex }} }
 {% for edu in education %}
 \Needspace{3\baselineskip}%
 \textbf{ {{ edu.diploma | latex }} }\par
@@ -177,7 +180,7 @@
 %   LANGUAGES
 %----------------------------------------------------------------------------------------
 {% if languages %}
-\sectiontitle{Languages}
+\sectiontitle{ {{ labels.languages | latex }} }
 {% for lang in languages %}{{ lang.language | latex }} ({{ lang.level | latex }}){% if not loop.last %}, {% endif %}{% endfor %}
 {% endif %}
 

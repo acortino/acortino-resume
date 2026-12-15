@@ -6,6 +6,11 @@ on:
       - main
     paths-ignore:
       - "dist/**"
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+      - "dist/**"
   workflow_dispatch:
 
 permissions:
@@ -33,7 +38,7 @@ jobs:
             texlive-latex-extra \
             texlive-fonts-extra \
             texlive-fonts-recommended \
-            texlive-lang-european \
+            texlive-lang-european texlive-lang-french \
             texlive-pictures
 
       - name: Set up Python
@@ -52,18 +57,16 @@ jobs:
 
           test -f build/resume-ats.tex
           test -f build/resume-design.tex
+          test -f build/resume-ats-fr.tex
+          test -f build/resume-design-fr.tex
 
-      - name: Compile ATS PDF
+      - name: Compile all PDFs
         run: |
-          latexmk -pdf -interaction=nonstopmode -halt-on-error \
-            -output-directory=build \
-            build/resume-ats.tex
-
-      - name: Compile Design PDF
-        run: |
-          latexmk -pdf -interaction=nonstopmode -halt-on-error \
-            -output-directory=build \
-            build/resume-design.tex
+          set -euo pipefail
+          for name in resume-ats resume-design resume-ats-fr resume-design-fr; do
+            latexmk -pdf -interaction=nonstopmode -halt-on-error \
+              -output-directory=build "build/$name.tex"
+          done
 
       - name: Prepare output files
         run: |
@@ -71,19 +74,35 @@ jobs:
 
           cp build/resume-ats.pdf dist/anthony-cortinovis-resume-ats.pdf
           cp build/resume-design.pdf dist/anthony-cortinovis-resume.pdf
+          cp build/resume-ats-fr.pdf dist/anthony-cortinovis-resume-ats-fr.pdf
+          cp build/resume-design-fr.pdf dist/anthony-cortinovis-resume-fr.pdf
 
       - name: ATS text extraction check
         run: |
           pdftotext dist/anthony-cortinovis-resume-ats.pdf build/ats.txt
+          pdftotext dist/anthony-cortinovis-resume-ats-fr.pdf build/ats-fr.txt
 
-          grep -Fq "Anthony Cortinovis" build/ats.txt
           grep -Fq "Senior Software Engineer" build/ats.txt
-          grep -Fq "Java" build/ats.txt
-          grep -Fq "Spring Boot" build/ats.txt
-          grep -Fq "Kafka" build/ats.txt
-          grep -Fq "gRPC" build/ats.txt
+          grep -Fq "Ingénieur logiciel senior" build/ats-fr.txt
+          grep -Fq "Compétences techniques" build/ats-fr.txt
+          grep -Fq "Expérience professionnelle" build/ats-fr.txt
+          grep -Fq "Formation" build/ats-fr.txt
+          grep -Fq "Langues" build/ats-fr.txt
+          for file in build/ats.txt build/ats-fr.txt; do
+            for term in "Anthony Cortinovis" "Java" "Spring Boot" "Kafka" "gRPC" "84" "70"; do
+              grep -Fq "$term" "$file"
+            done
+          done
+
+      - name: Upload PDFs for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-pdfs
+          path: dist/*.pdf
+          if-no-files-found: error
 
       - name: Commit generated PDFs
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
